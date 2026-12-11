@@ -7,3 +7,5 @@ Release/
 *.obj
 *.pdb
 *.ilk
+Source_Code/Project1/records.h.cpp
+Source_Code/Project1/helpers.h.cpp
