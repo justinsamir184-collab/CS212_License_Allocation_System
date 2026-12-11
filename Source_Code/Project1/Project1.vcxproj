@@ -19,12 +19,20 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Algorithms.h" />
-    <ClInclude Include="helpers.h" />
-    <ClInclude Include="records.h" />
+    <ClInclude Include="Helpers.h" />
+    <ClInclude Include="HistoryStack.h" />
+    <ClInclude Include="License.h" />
+    <ClInclude Include="LicenseBST.h" />
+    <ClInclude Include="LicenseList.h" />
+    <ClInclude Include="WaitQueue.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="test_algorithms.cpp" />
+    <ClCompile Include="Helpers.cpp" />
+    <ClCompile Include="HistoryStack.cpp" />
+    <ClCompile Include="LicenseBST.cpp" />
+    <ClCompile Include="LicenseList.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="WaitQueue.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
