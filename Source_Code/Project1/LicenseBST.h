@@ -1,11 +1,44 @@
 #pragma once
-class LicenseBST {
-public:
-    bool insert(License lic);                       // false if key already exists (duplicate). Compare keys with normal string < and ==
-    bool remove(string key);                         // handles 0, 1 and 2 children
-    License search(string key, int &steps);         // steps = number of nodes compared; NULL if not found
-    bool isEmpty();
-    void displayInOrder();                           // each display: printHeader() then printRow() for every node
-    void displayPreOrder();
-    void displayPostOrder();
+#ifndef LICENSEBST_H
+#define LICENSEBST_H
+#include "License.h"
+
+struct BSTNode {
+    string key;
+    ListNode* record;     // points to the node in the inventory list
+    BSTNode* left;
+    BSTNode* right;
+    BSTNode(string k, ListNode* r) {
+        key = k;
+        record = r;
+        left = NULL;
+        right = NULL;
+    }
 };
+
+class LicenseBST {
+private:
+    BSTNode* root;
+    int count;
+    int lastSearchSteps;
+    BSTNode* insertNode(BSTNode* node, string key, ListNode* rec, bool& inserted);
+    BSTNode* removeNode(BSTNode* node, string key, bool& removed);
+    BSTNode* getSuccessor(BSTNode* node);
+    void inorderPrint(BSTNode* node);
+    void preorderPrint(BSTNode* node);
+    void destroy(BSTNode* node);
+public:
+    LicenseBST();
+    ~LicenseBST();
+    bool isEmpty();
+    int size();
+    int getLastSteps();
+    bool insert(string key, ListNode* rec);
+    ListNode* search(string key);
+    bool remove(string key);
+    void displayInorder();
+    void displayPreorder();
+    void clear();
+};
+
+#endif
