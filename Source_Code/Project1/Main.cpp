@@ -46,6 +46,16 @@ void serveWaiting(node* lic) {
     }
 }
 
+bool userHolds(string user, string software) {
+    node* temp = head;
+    while (temp != nullptr) {
+        if (!temp->available && temp->user == user && temp->software == software)
+            return true;
+        temp = temp->next;
+    }
+    return false;
+}
+
 void showMenu() {
     cout << endl;
     cout << "===== Software License Allocation System =====" << endl;
@@ -61,7 +71,8 @@ void showMenu() {
     cout << "10. Revoke last assignment" << endl;
     cout << "11. View waiting queue" << endl;
     cout << "12. View assignment history" << endl;
-    cout << "13. Exit" << endl;
+    cout << "13. Cancel oldest waiting request" << endl;
+    cout << "14. Exit" << endl;
 }
 
 void addOption() {
@@ -152,10 +163,14 @@ void requestOption() {
         cout << "Inventory is empty!" << endl;
         return;
     }
-    string user = readLine("Enter user name: ");
+    string user = toUpper(readLine("Enter user name: "));
     string software = toUpper(readLine("Enter software name: "));
     if (!softwareExists(software)) {
         cout << "Software " << software << " is not in the inventory." << endl;
+        return;
+    }
+    if (userHolds(user, software)) {
+        cout << user << " already holds a license for " << software << endl;
         return;
     }
     node* lic = findAvailable(software);
@@ -166,6 +181,7 @@ void requestOption() {
         enqueue(user, software);
     }
 }
+
 
 void releaseOption() {
     if (head == nullptr) {
@@ -217,7 +233,7 @@ int main() {
     int choice;
     do {
         showMenu();
-        choice = readInt("Enter your choice: ", 1, 13);
+        choice = readInt("Enter your choice: ", 1, 14);
         switch (choice) {
         case 1:
             addOption();
@@ -250,18 +266,23 @@ int main() {
             revokeOption();
             break;
         case 11:
+            peekQueue();
             displayQueue();
             break;
         case 12:
-            displayHistory();
-            break;
+           peekAssignment();
+           displayHistory();
+           break;
         case 13:
-            cout << "Goodbye." << endl;
-            break;
+           dequeue();
+           break;
+        case 14:
+             cout << "Goodbye." << endl;
+          break;
         default:
             cout << "Invalid Choice" << endl;
         }
-    } while (choice != 13);
+    } while (choice != 14);
     clearQueue();
     clearStack();
     cleanup();
