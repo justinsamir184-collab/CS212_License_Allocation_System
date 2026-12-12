@@ -17,3 +17,6 @@ Source_Code/Project1/Project1.vcxproj.filters
 Source_Code/Project1/Project1.vcxproj.filters
 Source_Code/Project1/LicenseBST.h
 Source_Code/Project1/Algorithms.h
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/settings.json
