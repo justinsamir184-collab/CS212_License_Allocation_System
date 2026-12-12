@@ -1,52 +1,122 @@
 # Test Cases
 
-How to run a test: press Ctrl+F5, type the inputs, and compare the output with Expected. Close the console and start again before each test, because nothing is saved.
+## How to run a test
+1. Press **Ctrl+F5** to start the program.
+2. Type the input lines one by one (or right-click in the console to paste several lines).
+3. Compare the console with **Expected**. Write what you saw in **Actual**, then write **Pass** or **Fail** in **Outcome**.
+4. Close the console and start again before the next test, because nothing is saved.
 
-"Setup B" = add these 5 licenses with option 1 (key, then software):
-ADO-1001 ADOBE, ADO-1002 ADOBE, MSO-2001 OFFICE, MAT-4001 MATLAB, VS-3001 VISUALSTUDIO
+## Setups
+**Setup B**: 5 licenses, no requests. Paste:
+```
+1
+ADO-1001
+ADOBE
+1
+ADO-1002
+ADOBE
+1
+MSO-2001
+OFFICE
+1
+MAT-4001
+MATLAB
+1
+VS-3001
+VISUALSTUDIO
+```
 
-"Setup S" = Setup B, then option 8 for Ali ADOBE, Sara ADOBE, Omar ADOBE.
-Result: ALI holds ADO-1001, SARA holds ADO-1002, OMAR is waiting.
+**Setup S**: Setup B, then paste:
+```
+8
+Ali
+ADOBE
+8
+Sara
+ADOBE
+8
+Omar
+ADOBE
+```
+After Setup S: ALI holds ADO-1001, SARA holds ADO-1002, OMAR is waiting.
+
+---
+
+## 1. Empty states
+Start the program fresh for each test.
 
 | ID | Input | Expected | Actual | Outcome |
 |----|-------|----------|--------|---------|
-| T1 | Fresh start, options 2, 3, 4, 5, 6, 8, 9 one at a time | Each prints "Inventory is empty!" | | |
-| T2 | Fresh start, option 7 | "BST is empty." | | |
-| T3 | Fresh start, option 11 | "Queue is empty" (printed twice) | | |
-| T4 | Fresh start, option 12 | "Stack is empty" (printed twice) | | |
-| T5 | Fresh start, option 10 | "Stack Underflow (no history records)" | | |
-| T6 | Fresh start, option 13 | "Queue Underflow" | | |
-| T7 | Menu input `abc`, `99`, `0`, then Enter | "Please enter a whole number (digits only).", "Number must be between 1 and 14." (twice), "Input cannot be empty."; no crash | | |
-| T8 | Add `zz-1`, `zoom`, then option 5 | "License added successfully!"; ZZ-1, ZOOM, Available | | |
-| T9 | Add `ZZ-1` again | "License key already exists!" | | |
-| T10 | Add, press Enter for the key, then only spaces | "Input cannot be empty." each time, asks again | | |
-| T11 | Setup B, option 4, `ado-1001` | License printed (lowercase accepted) | | |
-| T12 | Setup B, option 4, `NOPE-1` | "License not found!" | | |
-| T13 | Setup B, option 7 | Inorder: ADO-1001, ADO-1002, MAT-4001, MSO-2001, VS-3001. Preorder: ADO-1001, ADO-1002, MSO-2001, MAT-4001, VS-3001. Postorder: MAT-4001, VS-3001, MSO-2001, ADO-1002, ADO-1001. Level order: ADO-1001, ADO-1002, MSO-2001, MAT-4001, VS-3001. Height: 4 | | |
-| T14 | Setup B, option 6, then search `MSO-2001` | "Licenses sorted successfully!"; order ADO-1001, ADO-1002, MAT-4001, MSO-2001, VS-3001; search still finds it | | |
-| T15 | Setup B, delete `MAT-4001` (leaf), option 7 | "License deleted successfully!"; preorder ADO-1001, ADO-1002, MSO-2001, VS-3001 | | |
-| T16 | Setup B, delete `ADO-1002` (one child), option 7 | Preorder ADO-1001, MSO-2001, MAT-4001, VS-3001 | | |
-| T17 | Setup B, delete `MSO-2001` (two children), option 7 | Preorder ADO-1001, ADO-1002, VS-3001, MAT-4001 | | |
-| T18 | Setup B, delete `NOPE-1` | "License not found!" | | |
-| T19 | Setup B, option 3, `VS-3001`, `office`, then option 5 | "License updated successfully!"; VS-3001 shows OFFICE | | |
-| T20 | Setup B, option 3, `NOPE-1`, `x` | "License not found!" | | |
-| T21 | Setup B, option 8, `Zed`, `matlab` | "License MAT-4001 (MATLAB) assigned to ZED" | | |
-| T22 | Setup B, request `Zed`, `PHOTOSHOP` | "Software PHOTOSHOP is not in the inventory." | | |
-| T23 | Setup B, request `ali` ADOBE, then `ALI` ADOBE | 2nd: "ALI already holds a license for ADOBE" | | |
-| T24 | Setup S, option 11 | "OMAR is now waiting for ADOBE"; shows "Oldest request: OMAR - ADOBE" and "Total waiting: 1/100" | | |
-| T25 | Setup S, Omar requests ADOBE again | "Duplicate request rejected" | | |
-| T26 | Setup S, option 12 | "Latest assignment: SARA - ADOBE (ADO-1002)"; list 1. SARA, 2. ALI; "Total records: 2/100" | | |
-| T27 | Setup S, request `Lina` ADOBE, option 9 `ADO-1001`, option 11 | "released by ALI"; OMAR served ADO-1001 (first in queue); LINA still waiting | | |
-| T28 | Setup S, add `ADO-1003` `ADOBE` | "License added successfully!", then OMAR served ADO-1003 | | |
-| T29 | Setup S, delete `ADO-1001` | "Cannot delete assigned license!" | | |
-| T30 | Setup B, release `MAT-4001`; then release `NOPE-1` | "License MAT-4001 is not currently assigned."; "License not found!" | | |
-| T31 | Setup B, request Ali MATLAB, request Bob MATLAB (Bob queued), update `VS-3001` to `matlab` | "License updated successfully!", then BOB served VS-3001 | | |
-| T32 | Setup S, update `ADO-1001` to `X` | "Cannot update assigned license!" | | |
-| T33 | Setup S, option 10 | "History record removed: SARA - ADOBE (ADO-1002)", "License ADO-1002 revoked from SARA.", then OMAR served ADO-1002 | | |
-| T34 | Setup S, release `ADO-1002`, then option 10 twice | 1st: "revoked from OMAR". 2nd: "Skipped old record for ADO-1002 ...", then "License ADO-1001 revoked from ALI." | | |
-| T35 | Fresh start, add `ZZ-1` `ZOOM`, request Zed ZOOM, release `ZZ-1`, delete `ZZ-1`, option 10 | "Skipped old record for ZZ-1 ...", then "No valid assignment to revoke." | | |
-| T36 | Setup S, request `Lina` ADOBE, option 13, option 11 | "Request deleted from queue is : OMAR - ADOBE"; queue shows only LINA | | |
-| T37 | Option 14 | "Goodbye." and the program ends | | |
+| T1 | Options 2, 3, 4, 5, 6, 8, 9, one at a time | Each prints "Inventory is empty!" | Each option printed "Inventory is empty!" | Pass |
+| T2 | Option 7 | "BST is empty." | "BST is empty." | Pass |
+| T3 | Option 11 | "Queue is empty" (printed twice) | "Queue is empty" printed twice | Pass |
+| T4 | Option 12 | "Stack is empty" (printed twice) | "Stack is empty" printed twice | Pass |
+| T5 | Option 10 | "Stack Underflow (no history records)" | "Stack Underflow (no history records)" | Pass |
+| T6 | Option 13 | "Queue Underflow" | "Queue Underflow" | Pass |
 
-Result: `<x>` of 37 tests passed.
-Failures and fixes: `<list, or none>`
+## 2. Input validation
+
+| ID | Input | Expected | Actual | Outcome |
+|----|-------|----------|--------|---------|
+| T7 | At the menu type: `abc`, `99`, `0`, then Enter | "Please enter a whole number (digits only).", "Number must be between 1 and 14." (twice), "Input cannot be empty." No crash | All four messages appeared as expected, no crash | Pass |
+| T8 | Option 1, press Enter for the key, then type only spaces | "Input cannot be empty." each time, then asks again | "Input cannot be empty." both times, then asked again | Pass |
+| T9 | Option 1: `zz-1`, `zoom`. Then option 5 | "License added successfully!" Shown as ZZ-1, ZOOM, Available (upper case) | Added successfully, shown as ZZ-1, ZOOM, Available | Pass |
+| T10 | After T9, option 1: `ZZ-1` | "License key already exists!" | "License key already exists!" | Pass |
+
+## 3. Linked List (add, display, update, delete, sort)
+
+| ID | Input | Expected | Actual | Outcome |
+|----|-------|----------|--------|---------|
+| T11 | Setup B, option 5 | 5 licenses listed in the order added, all Available, User: None | 5 licenses in the order added, all Available, User: None | Pass |
+| T12 | Setup B, option 3: `VS-3001`, `office`. Then option 5 | "License updated successfully!" VS-3001 now shows OFFICE | Updated successfully, VS-3001 shows OFFICE | Pass |
+| T13 | Setup B, option 3: `NOPE-1`, `x` | "License not found!" | "License not found!" | Pass |
+| T14 | Setup S, option 3: `ADO-1001`, `X` | "Cannot update assigned license!" | "Cannot update assigned license!" | Pass |
+| T15 | Setup S, option 2: `ADO-1001` | "Cannot delete assigned license!" | "Cannot delete assigned license!" | Pass |
+| T16 | Setup B, option 2: `NOPE-1` | "License not found!" | "License not found!" | Pass |
+| T17 | Setup B, option 1: `AAA-1`, `ACROBAT`. Option 6. Then option 4: `ADO-1001` | "Licenses sorted successfully!" Order by software: AAA-1, ADO-1001, ADO-1002, MAT-4001, MSO-2001, VS-3001. Search still finds ADO-1001 | Sorted successfully in the expected order, search still found ADO-1001 | Pass |
+
+## 4. BST (search, traversals, delete)
+
+| ID | Input | Expected | Actual | Outcome |
+|----|-------|----------|--------|---------|
+| T18 | Setup B, option 4: `ado-1001` | The license is printed (lower case accepted) | License ADO-1001 printed | Pass |
+| T19 | Setup B, option 4: `NOPE-1` | "License not found!" | "License not found!" | Pass |
+| T20 | Setup B, option 7 | Inorder: ADO-1001, ADO-1002, MAT-4001, MSO-2001, VS-3001<br>Preorder: ADO-1001, ADO-1002, MSO-2001, MAT-4001, VS-3001<br>Postorder: MAT-4001, VS-3001, MSO-2001, ADO-1002, ADO-1001<br>Level order: ADO-1001, ADO-1002, MSO-2001, MAT-4001, VS-3001<br>Height: 4 | All four traversals and Height: 4 matched | Pass |
+| T21 | Setup B, option 2: `MAT-4001` (leaf). Then option 7 | "License deleted successfully!" Preorder: ADO-1001, ADO-1002, MSO-2001, VS-3001 | Deleted successfully, preorder matched | Pass |
+| T22 | Setup B, option 2: `ADO-1002` (one child). Then option 7 | Preorder: ADO-1001, MSO-2001, MAT-4001, VS-3001 | Preorder matched | Pass |
+| T23 | Setup B, option 2: `MSO-2001` (two children). Then option 7 | Preorder: ADO-1001, ADO-1002, VS-3001, MAT-4001 | Preorder matched | Pass |
+
+## 5. Queue (requests and waiting)
+
+| ID | Input | Expected | Actual | Outcome |
+|----|-------|----------|--------|---------|
+| T24 | Setup B, option 8: `Zed`, `matlab` | "License MAT-4001 (MATLAB) assigned to ZED" | "License MAT-4001 (MATLAB) assigned to ZED" | Pass |
+| T25 | Setup B, option 8: `Zed`, `PHOTOSHOP` | "Software PHOTOSHOP is not in the inventory." | "Software PHOTOSHOP is not in the inventory." | Pass |
+| T26 | Setup B, option 8: `ali`, `ADOBE`. Then option 8: `ALI`, `ADOBE` | Second request: "ALI already holds a license for ADOBE" | "ALI already holds a license for ADOBE" | Pass |
+| T27 | Setup S, option 11 | Omar's request printed "No license of ADOBE is free." and "OMAR is now waiting for ADOBE". Option 11 shows "Oldest request: OMAR - ADOBE" and "Total waiting: 1/100" | Both messages appeared, option 11 showed OMAR - ADOBE and Total waiting: 1/100 | Pass |
+| T28 | Setup S, option 8: `Omar`, `ADOBE` | "Duplicate request rejected" | "Duplicate request rejected" | Pass |
+| T29 | Setup S, option 8: `Lina`, `ADOBE`. Option 9: `ADO-1001`. Option 11 | "License ADO-1001 released by ALI." OMAR is served ADO-1001 (first in line). LINA is still waiting | ADO-1001 released by ALI, OMAR served first, LINA still waiting | Pass |
+| T30 | Setup S, option 1: `ADO-1003`, `ADOBE` | "License added successfully!" then OMAR is served ADO-1003 | Added successfully, OMAR served ADO-1003 | Pass |
+| T31 | Setup B, option 8: `Ali`, `MATLAB`. Option 8: `Bob`, `MATLAB`. Option 3: `VS-3001`, `matlab` | "License updated successfully!" then BOB is served VS-3001 | Updated successfully, BOB served VS-3001 | Pass |
+| T32 | Setup S, option 8: `Lina`, `ADOBE`. Option 13. Option 11 | "Request deleted from queue is : OMAR - ADOBE". The queue shows only LINA | OMAR's request removed, queue showed only LINA | Pass |
+
+## 6. Stack (history, release, revoke)
+
+| ID | Input | Expected | Actual | Outcome |
+|----|-------|----------|--------|---------|
+| T33 | Setup S, option 12 | "Latest assignment: SARA - ADOBE (ADO-1002)". List: 1. SARA, 2. ALI. "Total records: 2/100" | Latest SARA - ADOBE (ADO-1002), list SARA then ALI, Total records: 2/100 | Pass |
+| T34 | Setup B, option 9: `MAT-4001`. Then option 9: `NOPE-1` | "License MAT-4001 is not currently assigned." Then "License not found!" | Both messages appeared as expected | Pass |
+| T35 | Setup S, option 10 | "History record removed: SARA - ADOBE (ADO-1002)". "License ADO-1002 revoked from SARA." Then OMAR is served ADO-1002 | All three messages appeared in order | Pass |
+| T36 | Setup S, option 9: `ADO-1002` (OMAR is served). Then option 10 twice | First: "License ADO-1002 revoked from OMAR." Second: "Skipped old record for ADO-1002 ..." then "License ADO-1001 revoked from ALI." | First revoke from OMAR, second skipped the old record and revoked ADO-1001 from ALI | Pass |
+| T37 | Fresh start. Option 1: `ZZ-1`, `ZOOM`. Option 8: `Zed`, `ZOOM`. Option 9: `ZZ-1`. Option 2: `ZZ-1`. Option 10 | "Skipped old record for ZZ-1 ..." then "No valid assignment to revoke." | Skipped the old record, then "No valid assignment to revoke." | Pass |
+
+## 7. Exit
+
+| ID | Input | Expected | Actual | Outcome |
+|----|-------|----------|--------|---------|
+| T38 | Option 14 | "Goodbye." and the program closes | "Goodbye." and the program closed | Pass |
+
+---
+
+**Result:** 38 of 38 tests passed.
+**Failures and fixes:** None.
