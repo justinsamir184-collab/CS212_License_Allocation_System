@@ -1,6 +1,6 @@
 #include <iostream>
 #include "License.h"
-#include "Helpers.h"
+#include "helpers.h"
 using namespace std;
 
 int main() {

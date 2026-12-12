@@ -27,12 +27,7 @@
     <ClInclude Include="WaitQueue.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Helpers.cpp" />
-    <ClCompile Include="HistoryStack.cpp" />
-    <ClCompile Include="LicenseBST.cpp" />
-    <ClCompile Include="LicenseList.cpp" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="WaitQueue.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
