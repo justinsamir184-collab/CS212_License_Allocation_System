@@ -172,11 +172,14 @@ void printList() {
         cout << "Inventory is empty!\n";
         return;
     }
+    int count = 0;
     node* p = head;
     while (p != nullptr) {
         printLicense(p);
+        count++;
         p = p->next;
     }
+    cout << "Total licenses: " << count << endl;
 }
 
 
