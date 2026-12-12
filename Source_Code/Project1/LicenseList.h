@@ -6,7 +6,7 @@
 #include <string>
 using namespace std;
 
-// 1. Structure and head (Lab 5)
+
 struct node
 {
     string key;
