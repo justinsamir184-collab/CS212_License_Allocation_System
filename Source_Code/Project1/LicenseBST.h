@@ -2,8 +2,15 @@
 
 #include <iostream>
 #include <string>
+#include "LicenseList.h"
 
 using namespace std;
+
+struct TreeNode {
+    node* data;
+    TreeNode* left;
+    TreeNode* right;
+};
 
 TreeNode* createTreeNode(node* licNode) {
     TreeNode* newNode = new TreeNode;
