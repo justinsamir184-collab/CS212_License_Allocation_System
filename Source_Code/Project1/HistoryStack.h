@@ -1,70 +1,98 @@
-#ifndef LICENSE_STACK_H
-#define LICENSE_STACK_H
-
 #include <iostream>
+#include <string>
 using namespace std;
 
-class Stack {
-private:
-    int stack[100];
-    int top;
-    int n;
-
-public:
-    Stack() {
-        top = -1;
-        n = 100;
-    }
-
-    bool isEmpty() {
-        return top == -1;
-    }
-
-    bool isFull() {
-        return top == n - 1;
-    }
-
-    int size() {
-        return top + 1;
-    }
-
-    void push(int value) {
-        if (isFull()) {
-            cout << "Stack Overflow! Cannot push element.\n";
-        } else {
-            top++;
-            stack[top] = value;
-            cout << value << " pushed to stack.\n";
-        }
-    }
-
-    void pop() {
-        if (isEmpty()) {
-            cout << "Stack Underflow! Cannot pop element.\n";
-        } else {
-            cout << stack[top] << " popped from stack.\n";
-            top--;
-        }
-    }
-
-    int peek() {
-        if (isEmpty()) {
-            cout << "Stack is empty!\n";
-            return -1;
-        }
-        return stack[top];
-    }
-
-    void display() {
-        if (isEmpty()) {
-            cout << "Stack is empty.\n";
-        } else {
-            cout << "Recent license assignments (top to bottom):\n";
-            for (int i = top; i >= 0; i--) {
-                cout << stack[i] << "\n";
-            }
-        }
-    }
+struct Assignment {
+    string user;
+    string key;
+    string software;
+    Assignment* next;
 };
+Assignment* top = nullptr;
 
-#endif
+const int STACK_MAX = 100;
+
+bool stackIsEmpty() {
+    if (top == nullptr)
+        return true;
+    else
+        return false;
+}
+
+int stackSize() {
+    int count = 0;
+    Assignment* temp = top;
+    while (temp != nullptr) {
+        count++;
+        temp = temp->next;
+    }
+    return count;
+}
+
+bool stackIsFull() {
+    if (stackSize() >= STACK_MAX)
+        return true;
+    else
+        return false;
+}
+
+void pushAssignment(string user, string key, string software) {
+    if (stackIsFull()) {
+        Assignment* prev = top;
+        while (prev->next->next != nullptr)
+            prev = prev->next;
+        delete prev->next;
+        prev->next = nullptr;
+    }
+    Assignment* temp = new Assignment;
+    temp->user = user;
+    temp->key = key;
+    temp->software = software;
+    temp->next = top;
+    top = temp;
+}
+
+bool popAssignment() {
+    if (stackIsEmpty()) {
+        cout << "Stack Underflow (no history records)" << endl;
+        return false;
+    }
+    Assignment* temp = top;
+    cout << "History record removed: " << temp->user << " - " << temp->software << " (" << temp->key << ")" << endl;
+    top = top->next;
+    delete temp;
+    return true;
+}
+
+void peekAssignment() {
+    if (stackIsEmpty()) {
+        cout << "Stack is empty" << endl;
+        return;
+    }
+    cout << "Latest assignment: " << top->user << " - " << top->software << " (" << top->key << ")" << endl;
+}
+
+void displayHistory() {
+    if (stackIsEmpty()) {
+        cout << "Stack is empty" << endl;
+        return;
+    }
+    cout << "Recent assignments (latest first):" << endl;
+    int i = 1;
+    Assignment* temp = top;
+    while (temp != nullptr) {
+        cout << i << ". " << temp->user << " - " << temp->software << " (" << temp->key << ")" << endl;
+        i++;
+        temp = temp->next;
+    }
+    cout << "Total records: " << stackSize() << "/" << STACK_MAX << endl;
+}
+
+void clearStack() {
+    Assignment* temp;
+    while (top != nullptr) {
+        temp = top;
+        top = top->next;
+        delete temp;
+    }
+}
