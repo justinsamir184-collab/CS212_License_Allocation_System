@@ -21,7 +21,6 @@
   <ItemGroup>
     <ClInclude Include="Helpers.h" />
     <ClInclude Include="HistoryStack.h" />
-    <ClInclude Include="License.h" />
     <ClInclude Include="LicenseBST.h" />
     <ClInclude Include="LicenseList.h" />
     <ClInclude Include="WaitQueue.h" />
